@@ -2,6 +2,7 @@
 using Sandbox.Game.Entities;
 using Sandbox.Game.Entities.Blocks;
 using Sandbox.Game.Entities.Cube;
+using Sandbox.ModAPI;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -149,7 +150,8 @@ namespace ALE_Core.Utils {
                             && cubeBlock is MyGasTank o2tank
                             && o2tank.BlockDefinition.StoredGasId == OXYGEN_DEFINITION) {
 
-                            o2tank.ChangeFillRatioAmount(fillPercentage);
+                            if(o2tank is IMyGasTank writableTank)
+                                writableTank.ChangeFilledRatio(fillPercentage, true);
 
                             changedBlocks++;
                             gridChanged = true;
@@ -159,7 +161,8 @@ namespace ALE_Core.Utils {
                             && cubeBlock is MyGasTank h2tank
                             && h2tank.BlockDefinition.StoredGasId == HYDROGEN_DEFINITION) {
 
-                            h2tank.ChangeFillRatioAmount(fillPercentage);
+                            if (h2tank is IMyGasTank writableTank)
+                                writableTank.ChangeFilledRatio(fillPercentage, true);
 
                             changedBlocks++;
                             gridChanged = true;
